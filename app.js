@@ -522,7 +522,19 @@ if (demoSwitch && guestCodePattern.test(I.demoPersonalCode || '')) {
       try {
         history.replaceState(null, '', wantLink ? `?g=${I.demoPersonalCode}${location.hash}` : `${location.pathname}${location.hash}`);
       } catch { /* sin historial: el interruptor sigue funcionando */ }
-      if (wantLink) enterPersonal(I.demoPersonalCode.toLowerCase()); else exitPersonal();
+      // Al cambiar de modo la página crece o se encoge (aparece o desaparece la bienvenida): se corrige el
+      // scroll para que el interruptor y el formulario sigan en el mismo lugar de la pantalla.
+      const before = demoSwitch.getBoundingClientRect().top;
+      const settle = () => requestAnimationFrame(() => {
+        const shift = demoSwitch.getBoundingClientRect().top - before;
+        if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: 'instant' });
+      });
+      if (wantLink) {
+        enterPersonal(I.demoPersonalCode.toLowerCase()).then(settle);
+      } else {
+        exitPersonal();
+        settle();
+      }
     });
   });
   demoSwitch.hidden = false;
