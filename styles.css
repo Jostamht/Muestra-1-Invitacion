@@ -474,7 +474,7 @@ body::after{
 .rsvp-form label[hidden]{display:none}
 
 /* Interruptor de la invitación de ejemplo (solo aparece si invite.js trae demoPersonalCode) */
-.demo-switch{margin:-10px 0 28px;max-width:46ch;padding:18px;border:2px solid #7c3aed;border-radius:18px;background:#fff;box-shadow:0 10px 30px rgba(124,58,237,.18)}
+.demo-switch{margin:28px 0 0;max-width:46ch;padding:18px;border:2px solid #7c3aed;border-radius:18px;background:#fff;box-shadow:0 10px 30px rgba(124,58,237,.18)}
 .demo-switch[hidden]{display:none}
 .demo-switch-title{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;font:700 clamp(19px,4.6vw,22px)/1.2 var(--sans);color:#4c1d95}
 .demo-badge{padding:4px 10px;border-radius:999px;background:#7c3aed;color:#fff;font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase}
