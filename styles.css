@@ -513,3 +513,4 @@ body::after{
 .rsvp-form .rsvp-button{padding:18px 32px;font-size:15px;letter-spacing:.04em}
 .rsvp-form:has(#guestName:disabled){grid-template-columns:1fr}
 @media(max-width:700px){.rsvp-form .rsvp-button{justify-self:stretch;text-align:center}}
+.rsvp-form textarea{min-height:130px;line-height:1.5}
