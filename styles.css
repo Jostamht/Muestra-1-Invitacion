@@ -474,14 +474,22 @@ body::after{
 .rsvp-form label[hidden]{display:none}
 
 /* Interruptor de la invitación de ejemplo (solo aparece si invite.js trae demoPersonalCode) */
-.demo-switch{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-10px 0 26px;max-width:46ch;font-size:14px}
+.demo-switch{margin:-10px 0 28px;max-width:46ch;padding:18px;border:2px solid #7c3aed;border-radius:18px;background:#fff;box-shadow:0 10px 30px rgba(124,58,237,.18)}
 .demo-switch[hidden]{display:none}
-.demo-switch span{flex-basis:100%;font-weight:600}
-.demo-switch button{padding:10px 18px;border:2px solid #7c3aed;border-radius:999px;background:#fff;color:#7c3aed;font:700 13px var(--sans);cursor:pointer;transition:background .2s,color .2s,transform .2s}
-.demo-switch button:hover{background:#f3ecff}
+.demo-switch-title{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 6px;font:700 clamp(19px,4.6vw,22px)/1.2 var(--sans);color:#4c1d95}
+.demo-badge{padding:4px 10px;border-radius:999px;background:#7c3aed;color:#fff;font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.demo-switch-sub{margin:0 0 14px;font-size:14px;line-height:1.45;color:var(--soft)}
+.demo-switch-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.demo-switch button{display:grid;justify-items:start;align-content:start;gap:4px;position:relative;padding:14px 14px 14px;border:2px solid #c4a5ff;border-radius:14px;background:#faf7ff;color:#4c1d95;font-family:var(--sans);text-align:left;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.demo-switch button svg{width:26px;height:26px;margin-bottom:4px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.demo-switch button b{font-size:15px;line-height:1.2}
+.demo-switch button small{font-size:12.5px;line-height:1.35;font-weight:500;opacity:.85}
+.demo-switch button:hover{background:#f3ecff;border-color:#7c3aed;transform:translateY(-1px)}
 .demo-switch button:focus-visible{outline:3px solid #c4a5ff;outline-offset:2px}
-.demo-switch button[aria-pressed="true"]{background:#7c3aed;border-color:#7c3aed;color:#fff}
-.demo-switch button[aria-pressed="true"]:hover{background:#6d28d9}
+.demo-switch button[aria-pressed="true"]{background:#7c3aed;border-color:#7c3aed;color:#fff;box-shadow:0 6px 16px rgba(124,58,237,.35)}
+.demo-switch button[aria-pressed="true"]:hover{background:#6d28d9;transform:none}
+.demo-switch button[aria-pressed="true"]:after{content:"✓ Estás viendo esto";margin-top:6px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.22);font-size:11.5px;font-weight:700}
+@media(max-width:520px){.demo-switch-options{grid-template-columns:1fr}}
 
 /* Recibimiento del link personal: aparece después de la portada, con el nombre del invitado bien visible */
 .welcome{display:grid;justify-items:center;gap:20px;text-align:center;background:var(--paper-deep);padding-top:clamp(90px,12vw,170px);padding-bottom:clamp(90px,12vw,170px)}

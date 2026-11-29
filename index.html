@@ -125,7 +125,14 @@
       <footer id="asistencia" class="footer" aria-labelledby="rsvp-title">
         <div class="footer-copy reveal"><p class="meta" id="rsvpMeta">Tu presencia nos hará felices</p><h2 id="rsvp-title">¿Nos acompañas?</h2><p id="rsvpIntro">Busca tu nombre y confirma tus pases.</p>
           <p class="demo-hint" id="demoHint" hidden></p>
-          <div class="demo-switch" id="demoSwitch" hidden role="group" aria-label="Ver cómo lo ve el invitado"><span>Ver cómo lo ve el invitado:</span><button type="button" data-demo-mode="typed" aria-pressed="true">Escribe nombre y celular</button><button type="button" data-demo-mode="link" aria-pressed="false">Con link personal</button></div>
+          <div class="demo-switch" id="demoSwitch" hidden role="group" aria-labelledby="demoSwitchTitle">
+            <p class="demo-switch-title" id="demoSwitchTitle"><span class="demo-badge">Muestra</span>Ver cómo lo ve el invitado</p>
+            <p class="demo-switch-sub">Tus invitados pueden confirmar de dos formas. Elige una para probarla:</p>
+            <div class="demo-switch-options">
+              <button type="button" data-demo-mode="typed" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><b>Escribe nombre y celular</b><small>El invitado busca su nombre en la lista</small></button>
+              <button type="button" data-demo-mode="link" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><b>Con link personal</b><small>Su nombre y pases ya vienen en el link</small></button>
+            </div>
+          </div>
           <form class="rsvp-form" id="rsvpForm">
             <label>Nombre y apellido<input id="guestName" name="guestName" type="search" autocomplete="name" placeholder="Escribe tu nombre" required /></label>
             <label>Pases<select id="guestPasses" name="guestPasses" required disabled><option value="">Primero escribe tu nombre</option></select></label>
