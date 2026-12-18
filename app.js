@@ -122,33 +122,6 @@ function renderSections() {
     credit.hidden = false;
   }
 
-  // Pista de demostración (solo en la invitación de ejemplo; ver sección DEMO de invite.js)
-  const demoHint = $('demoHint');
-  if (demoHint && I.demoHint) {
-    const [title, ...rows] = I.demoHint.split('\n').map((line) => line.trim()).filter(Boolean);
-    const heading = document.createElement('strong');
-    heading.textContent = title;
-    demoHint.replaceChildren(heading);
-    if (rows.length) {
-      const list = document.createElement('ul');
-      rows.forEach((row) => {
-        const [name, phone] = row.split(' · ');
-        const item = document.createElement('li');
-        const nameEl = document.createElement('span');
-        nameEl.textContent = name;
-        item.appendChild(nameEl);
-        if (phone) {
-          const phoneEl = document.createElement('b');
-          phoneEl.textContent = phone;
-          item.appendChild(phoneEl);
-        }
-        list.appendChild(item);
-      });
-      demoHint.appendChild(list);
-    }
-    demoHint.hidden = false;
-  }
-
   // Regalo y Zoom
   const giftOn = !I.gift || I.gift.show !== false;
   const zoomOn = !I.zoom || I.zoom.show !== false;
@@ -436,7 +409,6 @@ guestPhone.addEventListener('input', () => {
    y no le pide nombre ni celular. El código viaja en la dirección y JotaPG lo reconoce. */
 const guestCodePattern = /^[0-9a-f]{16}$/i;
 let personalCode = ''; // código del link personal activo; '' = el invitado escribe nombre y celular
-let onModeChange = () => {};
 const introDefault = $('rsvpIntro').textContent;
 
 function setPersonalLayout(on) {
@@ -449,7 +421,6 @@ function setPersonalLayout(on) {
   guestPhone.required = !on;
   guestName.disabled = on;
   guestPhone.disabled = on;
-  onModeChange();
 }
 
 function fillPasses(passes) {
@@ -470,7 +441,6 @@ async function enterPersonal(code) {
   resetPasses();
   showFeedback('');
   guestHint.textContent = 'Abriendo tu invitación personal…';
-  onModeChange();
   const result = await lookupGuest({ code });
   if (run !== lookupRun) return; // cambió de modo mientras tanto
   if (result && result.found) {
@@ -504,40 +474,11 @@ function exitPersonal() {
   setPersonalLayout(false);
 }
 
-// Interruptor de la invitación de ejemplo (solo existe si el bloque DEMO de invite.js trae demoPersonalCode):
-// deja ver las dos formas en que puede confirmar un invitado.
-const demoSwitch = $('demoSwitch');
-const demoHintBox = $('demoHint');
-if (demoSwitch && guestCodePattern.test(I.demoPersonalCode || '')) {
-  const demoButtons = demoSwitch.querySelectorAll('button[data-demo-mode]');
-  onModeChange = () => {
-    demoButtons.forEach((button) => {
-      button.setAttribute('aria-pressed', String((button.dataset.demoMode === 'link') === (personalCode !== '')));
-    });
-    if (demoHintBox && I.demoHint) demoHintBox.hidden = personalCode !== '';
-  };
-  demoButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      const wantLink = button.dataset.demoMode === 'link';
-      if (wantLink === (personalCode !== '')) return;
-      try {
-        history.replaceState(null, '', wantLink ? `?g=${I.demoPersonalCode}${location.hash}` : `${location.pathname}${location.hash}`);
-      } catch { /* sin historial: el interruptor sigue funcionando */ }
-      // Al cambiar de modo se vuelve al principio de la página para ver la invitación desde el inicio.
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (wantLink) {
-        enterPersonal(I.demoPersonalCode.toLowerCase());
-      } else {
-        exitPersonal();
-      }
-    });
-  });
-  demoSwitch.hidden = false;
-  onModeChange();
-}
-
 {
-  const fromLink = (new URLSearchParams(window.location.search).get('g') || '').trim();
+  // La invitación de ejemplo (bloque DEMO de invite.js) se abre como el link personal de «Invitado 1»
+  // cuando la dirección no trae ?g=, para que se vea igual que la recibe un invitado.
+  const demoCode = guestCodePattern.test(I.demoPersonalCode || '') ? I.demoPersonalCode : '';
+  const fromLink = (new URLSearchParams(window.location.search).get('g') || '').trim() || demoCode;
   if (fromLink && weddingPhase() !== 'after') {
     if (guestCodePattern.test(fromLink)) {
       enterPersonal(fromLink.toLowerCase());

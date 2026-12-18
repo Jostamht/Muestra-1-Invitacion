@@ -109,7 +109,7 @@ const sospechosos = [
   [/"inviteId":"muestra-3"/g, 'inviteId de la muestra'],
   [/muestra-1-invitacion\.pages\.dev/g, 'dirección de la muestra (muestra-1-invitacion.pages.dev): poner la de esta boda'],
   [/maps\.google\.com"/g, 'enlace de mapa genérico'],
-  [/"demoHint"/g, 'bloque DEMO (demoHint): borrarlo de invite.js en una boda real'],
+  [/"demoPersonalCode"/g, 'bloque DEMO (demoPersonalCode): borrarlo de invite.js en una boda real'],
   [/(?<!por )ejemplo/gi, 'textos "ejemplo" (lugares, direcciones, contraseña de Zoom o invitados de muestra)']
 ];
 for (const [pattern, label] of sospechosos) {

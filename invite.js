@@ -165,17 +165,15 @@ window.INVITE = {
   /* ==========================================================================
      DEMO — SOLO PARA LA INVITACIÓN DE EJEMPLO.
      BORRAR ESTE BLOQUE COMPLETO (hasta la línea de cierre) AL HACER UNA
-     INVITACIÓN REAL. Si queda, aparece una caja con esta pista encima del
-     formulario de confirmación. tools/sincronizar.mjs avisa si sigue aquí.
+     INVITACIÓN REAL. Si queda, la invitación se abre como si fuera el link
+     personal de «Invitado 1». tools/sincronizar.mjs avisa si sigue aquí.
      ========================================================================== */
-  // Primera línea = título; cada línea siguiente = «Nombre · celular».
-  demoHint: 'Invitación de ejemplo. Para probar la confirmación usa uno de estos invitados:\nInvitado 1 · 77717771\nInvitado 2 · 77727772\nInvitado 3 · 77737773',
   // Solo la muestra puede aparecer en Google. Al borrar este bloque (boda real), la invitación queda
   // oculta para los buscadores sin que tengas que hacer nada más (tools/sincronizar.mjs pone la etiqueta).
   demoIndexable: true,
   // Código del link personal de «Invitado 1» (los 16 caracteres que van después de ?g= en su link).
-  // Con él aparece el interruptor «Ver cómo lo ve el invitado». Se copia desde el panel de JotaPG
-  // (botón «Copiar link» de Invitado 1). Si queda vacío, el interruptor no aparece.
+  // Con él, la muestra abre directo como la ve ese invitado (su nombre y sus pases). Se copia desde el
+  // panel de JotaPG (botón «Copiar link» de Invitado 1). Si queda vacío, se abre sin invitado.
   demoPersonalCode: '15de477b55a5211b'
   /* ===================== FIN DEL BLOQUE DEMO ===================== */
 };

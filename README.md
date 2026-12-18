@@ -33,7 +33,7 @@ tools/sincronizar.mjs  Actualiza la vista previa al compartir y avisa de lo que 
 2. **Copiar este proyecto** a un repositorio nuevo con el nombre de la pareja.
 3. **Cambiar `invite.js`:** los datos de la boda y las 3 líneas de JotaPG (sección 11).
    La dirección de `share.siteUrl` debe ser la misma que se puso en `/admin`.
-   **Borrar el bloque DEMO** del final de `invite.js` (la pista «Invitación de ejemplo. Prueba con…»).
+   **Borrar el bloque DEMO** del final de `invite.js` (hace que la invitación se abra como «Invitado 1»).
    El logo corto .jpg de JotaPG al final (sección 10) puede quedarse o apagarse con `show: false`.
 4. **Fotos:** subir las de la pareja a `fotos/` y ponerlas en la sección `photos` de `invite.js`
    (portada, bienvenida, ceremonia, recepción y exactamente 6 para la galería).
@@ -63,7 +63,7 @@ tools/sincronizar.mjs  Actualiza la vista previa al compartir y avisa de lo que 
 
 ## Qué dejar fuera o apagar
 
-- La pista de demostración: borrar el bloque `DEMO` de `invite.js` (o dejar `demoHint` vacío).
+- Lo de la muestra: borrar el bloque `DEMO` de `invite.js`.
 - El logo .jpg de JotaPG al final: `credit.show: false`.
 - Un lugar que no existe (por ejemplo, ceremonia y recepción en el mismo sitio): `show: false` en `ceremony`
   o `reception`.
@@ -96,11 +96,10 @@ tools/sincronizar.mjs  Actualiza la vista previa al compartir y avisa de lo que 
 
 Esta copia es la invitación de ejemplo (`muestra-3` en JotaPG). Para que quien la vea pueda probar la
 confirmación, en `/admin` la boda `muestra-3` tiene invitados de muestra: `Invitado 1` (77717771),
-`Invitado 2` (77727772) e `Invitado 3` (77737773). La pista que los muestra es el bloque DEMO
-de `invite.js`; si cambias los invitados en `/admin`, cambia también esa pista.
+`Invitado 2` (77727772) e `Invitado 3` (77737773).
 
-La invitación de ejemplo también tiene el interruptor «Ver cómo lo ve el invitado» (escribe nombre y celular /
-con link personal) para mostrar las dos formas. Aparece cuando en el bloque DEMO de `invite.js` se pega el
-código de `Invitado 1` en `demoPersonalCode` (los 16 caracteres que van después de `?g=` en su link, que se
-copia desde el panel de JotaPG). Para que funcione, en `/admin` la boda `muestra-3` debe estar en «Las dos
-formas». Como todo el bloque DEMO se borra en una boda real, el interruptor tampoco aparece ahí.
+La muestra se abre directo como la ve `Invitado 1` con su link personal: su nombre, sus pases y el botón
+para confirmar. Eso lo hace el código de `Invitado 1` en `demoPersonalCode`, dentro del bloque DEMO de
+`invite.js` (los 16 caracteres que van después de `?g=` en su link, que se copia desde el panel de JotaPG).
+Si `Invitado 1` se borra y se vuelve a crear en `/admin`, su código cambia y hay que pegar el nuevo.
+Como todo el bloque DEMO se borra en una boda real, esto no pasa ahí.
