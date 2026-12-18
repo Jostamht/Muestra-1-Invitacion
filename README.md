@@ -20,6 +20,7 @@ styles.css             Diseño
 fotos/                 Fotos de la pareja (en la plantilla se usan fotos de ejemplo de Unsplash)
 audio/wedding.mp3      Música de fondo
 fonts/                 Tipografías
+marca/                 Logo corto .jpg de JotaPG (el del pie)
 tools/sincronizar.mjs  Actualiza la vista previa al compartir y avisa de lo que falta o quedó de ejemplo
 ```
 
@@ -33,7 +34,7 @@ tools/sincronizar.mjs  Actualiza la vista previa al compartir y avisa de lo que 
 3. **Cambiar `invite.js`:** los datos de la boda y las 3 líneas de JotaPG (sección 11).
    La dirección de `share.siteUrl` debe ser la misma que se puso en `/admin`.
    **Borrar el bloque DEMO** del final de `invite.js` (la pista «Invitación de ejemplo. Prueba con…»).
-   La línea «Invitación creada con JotaPG» (sección 10) puede quedarse o apagarse con `show: false`.
+   El logo corto .jpg de JotaPG al final (sección 10) puede quedarse o apagarse con `show: false`.
 4. **Fotos:** subir las de la pareja a `fotos/` y ponerlas en la sección `photos` de `invite.js`
    (portada, bienvenida, ceremonia, recepción y exactamente 6 para la galería).
    Si hay código QR para regalos o imagen de mapa, también van en `fotos/`.
@@ -63,7 +64,7 @@ tools/sincronizar.mjs  Actualiza la vista previa al compartir y avisa de lo que 
 ## Qué dejar fuera o apagar
 
 - La pista de demostración: borrar el bloque `DEMO` de `invite.js` (o dejar `demoHint` vacío).
-- El crédito de JotaPG al final: `credit.show: false`.
+- El logo .jpg de JotaPG al final: `credit.show: false`.
 - Un lugar que no existe (por ejemplo, ceremonia y recepción en el mismo sitio): `show: false` en `ceremony`
   o `reception`.
 - Sin Zoom o sin regalo: `show: false` en `zoom` o `gift`.

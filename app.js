@@ -113,11 +113,12 @@ function renderSections() {
     if (section && !I.schedule.length) section.hidden = true;
   }
 
-  // Línea de crédito al final (JotaPG)
+  // Crédito al final: solo el logo corto .jpg de JotaPG, con enlace a su sitio
   const credit = $('creditLine');
   if (credit && I.credit && I.credit.show !== false) {
-    credit.replaceChildren(`${I.credit.text || 'Invitación creada con JotaPG'} · `,
-      el('a', { href: I.credit.url, target: '_blank', rel: 'noopener' }, (I.credit.url || '').replace(/^https?:\/\//, '').replace(/\/$/, '')));
+    const label = I.credit.text || 'Invitación creada con .jotapg';
+    credit.replaceChildren(el('a', { href: I.credit.url || 'https://jotapg.pages.dev', target: '_blank', rel: 'noopener', title: label },
+      el('img', { src: 'marca/corto-negativo.svg', width: '44', height: '30', alt: label })));
     credit.hidden = false;
   }
 

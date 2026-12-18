@@ -139,10 +139,11 @@ window.INVITE = {
   },
 
   /* ---------- 10. Crédito de JotaPG ----------
-     Línea pequeña al final de la invitación. show: false la oculta. */
+     Logo corto .jpg al final de la invitación, con enlace a JotaPG. show: false lo oculta.
+     text no se ve: es lo que lee el lector de pantalla y aparece al pasar el mouse. */
   credit: {
     show: true,
-    text: 'Invitación creada con JotaPG',
+    text: 'Invitación creada con .jotapg',
     url: 'https://jotapg.pages.dev'
   },
 
