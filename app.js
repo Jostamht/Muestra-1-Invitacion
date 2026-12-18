@@ -10,6 +10,18 @@ function weddingPhase() {
   return now < eventDate.getTime() ? 'before' : now < eventEnd.getTime() ? 'during' : 'after';
 }
 
+// Fecha límite para confirmar (rsvpDeadline: '2027-12-15'). Se muestra hasta el final de ese día.
+const deadlineText = (() => {
+  const m = String(I.rsvpDeadline || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return '';
+  const zone = (String(I.eventStart || '').match(/(Z|[+-]\d{2}:\d{2})$/) || [])[1] || '-04:00';
+  const endOfDay = new Date(`${m[1]}-${m[2]}-${m[3]}T23:59:59${zone}`);
+  if (Number.isNaN(endOfDay.getTime()) || Date.now() > endOfDay.getTime()) return '';
+  const label = new Intl.DateTimeFormat('es', { timeZone: 'UTC', day: 'numeric', month: 'long' })
+    .format(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])));
+  return `antes del ${label}`;
+})();
+
 /* ---------- Secciones que se arman con los datos de invite.js ---------- */
 function el(tag, attrs, ...children) {
   const node = document.createElement(tag);
@@ -113,6 +125,15 @@ function renderSections() {
     if (section && !I.schedule.length) section.hidden = true;
   }
 
+  // Ten en cuenta (notas cortas)
+  const notesList = $('notesList');
+  const notes = I.notes || {};
+  const noteItems = (notes.items || []).filter((n) => String(n).trim());
+  if (notesList && notes.show !== false && noteItems.length) {
+    notesList.replaceChildren(...noteItems.map((n) => el('li', { class: 'reveal' }, n)));
+    $('notesSection').hidden = false;
+  }
+
   // Crédito al final: solo el logo corto .jpg de JotaPG, con enlace a su sitio
   const credit = $('creditLine');
   if (credit && I.credit && I.credit.show !== false) {
@@ -168,6 +189,7 @@ function applyInvitation() {
     dressText: (I.dress || {}).text,
     dressWomen: (I.dress || {}).women,
     dressMen: (I.dress || {}).men,
+    notesTitle: (I.notes || {}).title || 'Ten en cuenta',
     giftText: (I.gift || {}).text,
     zoomId: (I.zoom || {}).id,
     zoomPassword: (I.zoom || {}).password
@@ -408,12 +430,21 @@ guestPhone.addEventListener('input', () => {
    Cada invitado puede recibir su propio link: la invitación lo saluda por su nombre, ya trae sus pases
    y no le pide nombre ni celular. El código viaja en la dirección y JotaPG lo reconoce. */
 const guestCodePattern = /^[0-9a-f]{16}$/i;
-let personalCode = ''; // código del link personal activo; '' = el invitado escribe nombre y celular
-const introDefault = $('rsvpIntro').textContent;
+let personalCode = ''; // código del link personal activo
+// Todas las invitaciones usan link personal: sin un link válido no hay formulario, solo este mensaje.
+const NO_LINK = 'Esta invitación es personal. Abre el link que te enviaron los novios para confirmar tu asistencia.';
+function showNoLink(text) {
+  if (weddingPhase() === 'after') return; // ya se cerró: queda el mensaje de gracias
+  $('rsvpIntro').textContent = text;
+  rsvpForm.hidden = true;
+}
 
 function setPersonalLayout(on) {
   $('bienvenida').hidden = !on;
-  if (weddingPhase() !== 'after') $('rsvpIntro').textContent = on ? 'Confirma tus pases.' : introDefault;
+  if (weddingPhase() !== 'after') {
+    $('rsvpIntro').textContent = on ? `Confirma tus pases${deadlineText ? ` ${deadlineText}` : ''}.` : NO_LINK;
+    rsvpForm.hidden = !on;
+  }
   nameField.hidden = on;
   phoneField.hidden = on;
   // Los campos escondidos no deben bloquear el envío del formulario.
@@ -441,6 +472,7 @@ async function enterPersonal(code) {
   resetPasses();
   showFeedback('');
   guestHint.textContent = 'Abriendo tu invitación personal…';
+  if (weddingPhase() !== 'after') $('rsvpIntro').textContent = 'Abriendo tu invitación personal…';
   const result = await lookupGuest({ code });
   if (run !== lookupRun) return; // cambió de modo mientras tanto
   if (result && result.found) {
@@ -448,30 +480,23 @@ async function enterPersonal(code) {
     fillPasses(result.passes);
     $('welcome-name').textContent = result.name;
     $('welcomePasses').textContent = `Tienes ${passesText(result.passes)} reservado${result.passes === 1 ? '' : 's'} para ti.`;
+    if (deadlineText) {
+      $('welcomeDeadline').textContent = `Confirma ${deadlineText}`;
+      $('welcomeDeadline').hidden = false;
+    }
+    $('envelopeGuestName').textContent = result.name;
+    $('envelopeGuest').hidden = false;
     setPersonalLayout(true);
     guestHint.textContent = `Hola, ${result.name}. Tienes ${passesText(result.passes)} disponibles.`;
     setFound(true);
   } else {
     personalCode = '';
     setPersonalLayout(false);
-    guestHint.textContent = result
+    guestHint.textContent = '';
+    showNoLink(result
       ? 'Este link no es válido. Pídeles a los novios que te lo envíen de nuevo.'
-      : 'No pudimos abrir tu invitación personal. Revisa tu conexión y recarga la página.';
+      : 'No pudimos abrir tu invitación personal. Revisa tu conexión y recarga la página.');
   }
-}
-
-function exitPersonal() {
-  personalCode = '';
-  lookupRun += 1;
-  clearTimeout(lookupTimer);
-  currentGuest = null;
-  setFound(false);
-  resetPasses();
-  guestName.value = '';
-  guestPhone.value = '';
-  guestHint.textContent = '';
-  showFeedback('');
-  setPersonalLayout(false);
 }
 
 {
@@ -479,11 +504,12 @@ function exitPersonal() {
   // cuando la dirección no trae ?g=, para que se vea igual que la recibe un invitado.
   const demoCode = guestCodePattern.test(I.demoPersonalCode || '') ? I.demoPersonalCode : '';
   const fromLink = (new URLSearchParams(window.location.search).get('g') || '').trim() || demoCode;
-  if (fromLink && weddingPhase() !== 'after') {
-    if (guestCodePattern.test(fromLink)) {
+  if (weddingPhase() !== 'after') {
+    if (fromLink && guestCodePattern.test(fromLink)) {
+      rsvpForm.hidden = true; // se muestra cuando JotaPG reconoce el link
       enterPersonal(fromLink.toLowerCase());
     } else {
-      guestHint.textContent = 'Este link no es válido. Pídeles a los novios que te lo envíen de nuevo.';
+      showNoLink(fromLink ? 'Este link no es válido. Pídeles a los novios que te lo envíen de nuevo.' : NO_LINK);
     }
   }
 }

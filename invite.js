@@ -22,6 +22,10 @@ window.INVITE = {
   durationHours: 7,
   timeZone: 'America/La_Paz',
 
+  // Fecha límite para confirmar (año-mes-día). Sale en la bienvenida y en la confirmación hasta ese día.
+  // Vacío ('') = no se muestra. Después de esa fecha se puede seguir confirmando; solo deja de mostrarse.
+  rsvpDeadline: '2027-12-15',
+
   city: 'La Paz · Bolivia',
   calendarLocation: 'La Paz, Bolivia',
 
@@ -63,12 +67,24 @@ window.INVITE = {
     mapImage: ''
   },
 
-  /* ---------- 5. Vestimenta ---------- */
+  /* ---------- 5. Vestimenta y notas ---------- */
   dress: {
     title: 'Formal',
     text: 'Elige un atuendo con el que te sientas cómodo y elegante.',
     women: 'Vestido largo o de cóctel elegante.',
     men: 'Traje formal con camisa y corbata.'
+  },
+
+  // Ten en cuenta: notas cortas para los invitados (solo adultos, parqueo, hospedaje…), una por línea.
+  // Lista vacía o show: false -> la sección no aparece.
+  notes: {
+    show: true,
+    title: 'Ten en cuenta',
+    items: [
+      'Celebración solo para adultos.',
+      'Hay parqueo en el lugar de la recepción.',
+      'Si vienes de otra ciudad, escríbenos y te recomendamos dónde hospedarte.'
+    ]
   },
 
   /* ---------- 6. Cronograma ----------

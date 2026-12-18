@@ -109,6 +109,7 @@ const sospechosos = [
   [/"inviteId":"muestra-3"/g, 'inviteId de la muestra'],
   [/muestra-1-invitacion\.pages\.dev/g, 'dirección de la muestra (muestra-1-invitacion.pages.dev): poner la de esta boda'],
   [/maps\.google\.com"/g, 'enlace de mapa genérico'],
+  [/parqueo en el lugar de la recepción|te recomendamos dónde hospedarte/g, 'notas de ejemplo (notes): cambiarlas o dejar la lista vacía'],
   [/"demoPersonalCode"/g, 'bloque DEMO (demoPersonalCode): borrarlo de invite.js en una boda real'],
   [/(?<!por )ejemplo/gi, 'textos "ejemplo" (lugares, direcciones, contraseña de Zoom o invitados de muestra)']
 ];
@@ -165,6 +166,18 @@ for (const [label, src, obligatoria] of fotos) {
 // Dirección de la invitación: https y barra final.
 if (!siteUrl.startsWith('https://')) avisos.push(`share.siteUrl ("${siteUrl}") debe empezar con https://`);
 if (!siteUrl.endsWith('/')) avisos.push(`share.siteUrl ("${siteUrl}") debe terminar con una barra /`);
+
+// Fecha límite para confirmar: formato año-mes-día y antes de la boda.
+const limite = String(I.rsvpDeadline || '').trim();
+if (limite) {
+  const lm = limite.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const ld = lm ? new Date(Date.UTC(+lm[1], +lm[2] - 1, +lm[3])) : null;
+  if (!lm || ld.getUTCDate() !== +lm[3] || ld.getUTCMonth() !== +lm[2] - 1) {
+    avisos.push(`rsvpDeadline ("${limite}") no es una fecha válida. Formato: 2026-12-15 (año-mes-día), o '' para no mostrarla`);
+  } else if (limite > `${partes[1]}-${partes[2]}-${partes[3]}`) {
+    avisos.push(`rsvpDeadline (${limite}) es después de la boda`);
+  }
+}
 
 // Turnstile: sin la clave, nadie podría confirmar (JotaPG siempre exige la verificación).
 if (!String(I.turnstileSiteKey || '').trim()) {

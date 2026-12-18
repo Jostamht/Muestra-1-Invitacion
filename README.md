@@ -9,8 +9,8 @@ no aquí. La invitación solo le pregunta a JotaPG quién es el invitado y le en
 
 ## Todo lo que cambia está en `invite.js`
 
-Nombres, fecha, lugares, familias, cronograma, vestimenta, fotos, regalo, Zoom, vista previa al
-compartir y la conexión con JotaPG. `index.html` y `app.js` no se tocan para una boda nueva.
+Nombres, fecha, fecha límite para confirmar, lugares, familias, cronograma, vestimenta, notas («Ten en cuenta»),
+fotos, regalo, Zoom, vista previa al compartir y la conexión con JotaPG. `index.html` y `app.js` no se tocan para una boda nueva.
 
 ```
 invite.js              Los datos de la boda (lo único que se cambia)
@@ -57,8 +57,8 @@ tools/sincronizar.mjs  Actualiza la vista previa al compartir y avisa de lo que 
    Después, agregar la dirección de la invitación (sin `https://`) a la lista de Turnstile en Cloudflare
    (Turnstile → el widget → Hostname Management); `/admin` de JotaPG la muestra lista para copiar. Sin esto
    nadie puede confirmar.
-9. **Probar la confirmación:** en `/admin` agregar un invitado de prueba, confirmar desde la invitación
-   con su nombre y celular completo, y ver la respuesta en el panel. Borrar el invitado de prueba.
+9. **Probar la confirmación:** en `/admin` agregar un invitado de prueba, abrir su link personal
+   («Copiar link»), confirmar y ver la respuesta en el panel. Borrar el invitado de prueba.
 10. **Entregar:** en `/admin`, **Copiar mensaje para la pareja** y enviarlo por privado.
 
 ## Qué dejar fuera o apagar
@@ -69,6 +69,8 @@ tools/sincronizar.mjs  Actualiza la vista previa al compartir y avisa de lo que 
   o `reception`.
 - Sin Zoom o sin regalo: `show: false` en `zoom` o `gift`.
 - Sin cronograma: `schedule: []` oculta la sección.
+- Sin notas: `notes.items: []` (o `notes.show: false`) oculta «Ten en cuenta».
+- Sin fecha límite: `rsvpDeadline: ''`.
 
 ## Cosas a tener en cuenta
 
@@ -84,13 +86,14 @@ tools/sincronizar.mjs  Actualiza la vista previa al compartir y avisa de lo que 
   `durationHours` desde `eventStart` se cierra la confirmación y aparece un mensaje de gracias. Por eso la
   fecha y la duración de `invite.js` tienen que ser las reales. La invitación de ejemplo también se cierra
   después de su fecha: hay que correrla a una fecha futura antes de que llegue.
-- **Link personal.** Si en `/admin` la boda se configura para confirmar con link personal (o «las dos formas»),
+- **Link personal.** Todas las invitaciones se confirman con link personal (en `/admin`, modo link personal):
   cada invitado recibe un link como `https://tu-invitacion.pages.dev/?g=0123456789abcdef`. Al abrirlo, la
   invitación lo saluda por su nombre, ya trae sus pases y no le pide nombre ni celular. Justo después de la
   portada de los novios aparece un recibimiento con su nombre bien grande («Esta invitación es para…»), cuántos pases
   tiene y un botón que lleva a confirmar; al final de la invitación responde si irá o no y con cuántos pases. No hay que tocar
-  `invite.js` para esto: el código del link lo reconoce JotaPG. Si el link está mal escrito, la invitación avisa
-  que no es válido. Sin `?g=` todo funciona como antes (el invitado escribe su nombre y celular).
+  `invite.js` para esto: el código del link lo reconoce JotaPG. Su nombre también sale escrito arriba del sobre («Para …»).
+  Si el link está mal escrito, la invitación avisa que no es válido. Sin `?g=` no aparece el formulario: la
+  invitación dice que es personal y que abran el link que les enviaron los novios.
 
 ## La invitación de ejemplo
 

@@ -26,6 +26,7 @@
   <body class="is-locked">
     <section class="envelope" id="envelope" aria-labelledby="envelope-title">
       <div class="envelope-intro">
+        <p class="envelope-guest" id="envelopeGuest" hidden><span>Para</span> <em id="envelopeGuestName"></em></p>
         <p class="meta">Una invitación muy especial</p>
         <p class="envelope-title" id="envelope-title" data-couple>Novia <em>&</em> Novio</p>
         <p class="open-copy">Toca el sello para abrir</p>
@@ -59,6 +60,7 @@
         <p class="meta reveal">Esta invitación es para</p>
         <h2 class="welcome-name reveal" id="welcome-name"></h2>
         <p class="welcome-passes reveal" id="welcomePasses"></p>
+        <p class="welcome-deadline reveal" id="welcomeDeadline" hidden></p>
         <a class="rsvp-button reveal" href="#asistencia">Confirmar mi asistencia</a>
       </section>
 
@@ -98,6 +100,11 @@
       <section class="dress section light" aria-labelledby="dress-title">
         <div class="dress-title reveal"><p class="meta">Código de vestimenta</p><h2 id="dress-title" data-bind="dressTitle">Formal</h2><p data-bind="dressText">Elige un atuendo.</p></div>
         <div class="dress-notes"><article class="reveal"><div class="dress-scene"><span class="dress-icon" aria-hidden="true">&#9813;</span></div><h3>Para ellas</h3><p data-bind="dressWomen">Vestido largo o de cóctel elegante.</p></article><article class="reveal"><div class="dress-scene"><span class="dress-icon" aria-hidden="true">&#9812;</span></div><h3>Para ellos</h3><p data-bind="dressMen">Traje formal con camisa y corbata.</p></article></div>
+      </section>
+
+      <section class="notes section" id="notesSection" aria-labelledby="notes-title" hidden>
+        <div class="notes-title reveal"><p class="meta">Para tu comodidad</p><h2 id="notes-title" data-bind="notesTitle">Ten en cuenta</h2></div>
+        <ul class="notes-list" id="notesList"></ul>
       </section>
 
       <section class="schedule section" aria-labelledby="schedule-title">
