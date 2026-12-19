@@ -514,3 +514,8 @@ body::after{
 .notes-list li{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(23,21,20,.18);font:500 clamp(22px,2.4vw,32px)/1.25 var(--serif);letter-spacing:-.02em}
 .notes-list li:before{content:"\2726";font-size:.6em;color:var(--soft)}
 @media(max-width:760px){.notes{grid-template-columns:1fr;gap:34px}}
+
+/* «Toca el sello para abrir» va debajo del sobre, cerca del sello */
+.envelope{grid-template-rows:auto auto auto}
+.envelope>.open-copy{z-index:2;margin:-8px 0 0;color:var(--soft)}
+@media (max-width:700px){.envelope>.open-copy{margin:24px 0 0}}

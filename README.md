@@ -22,6 +22,7 @@ audio/wedding.mp3      Música de fondo
 fonts/                 Tipografías
 marca/                 Logo corto .jpg de JotaPG (el del pie)
 tools/sincronizar.mjs  Actualiza la vista previa al compartir y avisa de lo que falta o quedó de ejemplo
+calendario.ics         «Añadir a mi calendario» en iPhone, iPad y Mac (lo escribe tools/sincronizar.mjs)
 ```
 
 ## Hacer una invitación nueva
@@ -40,7 +41,7 @@ tools/sincronizar.mjs  Actualiza la vista previa al compartir y avisa de lo que 
    Si hay código QR para regalos o imagen de mapa, también van en `fotos/`.
 5. **Música:** si la pareja tiene su canción, reemplazar `audio/wedding.mp3` (mismo nombre).
 6. **Correr** `node tools/sincronizar.mjs`. Actualiza la vista previa que sale al compartir el enlace
-   en WhatsApp y lista lo que todavía tiene datos de ejemplo o algo que haría fallar la invitación:
+   en WhatsApp y el archivo `calendario.ics`, y lista lo que todavía tiene datos de ejemplo o algo que haría fallar la invitación:
    el ID de Zoom de ejemplo, una fecha sin zona horaria, una galería que no tiene exactamente 6 fotos,
    archivos de `fotos/` que no existen (ojo con mayúsculas y minúsculas), una dirección `siteUrl` sin `https://`
    o sin la barra final, y la clave de Turnstile vacía. No debe quedar ningún aviso.

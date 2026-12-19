@@ -216,8 +216,14 @@ function applyInvitation() {
 
   const stamp = (date) => date.toISOString().replace(/[-:]|\.\d{3}/g, '');
   const end = eventEnd;
+  // «Añadir a mi calendario»: en iPhone, iPad y Mac abre calendario.ics (lo escribe tools/sincronizar.mjs)
+  // en su app Calendario; en Android y computadoras abre Google Calendar.
   const calendarLink = $('calendarLink');
-  if (calendarLink) {
+  const apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  if (calendarLink && apple) {
+    calendarLink.href = 'calendario.ics';
+    calendarLink.removeAttribute('target');
+  } else if (calendarLink) {
     calendarLink.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
       + `&text=${encodeURIComponent(`Boda de ${I.bride} y ${I.groom}`)}`
       + `&dates=${stamp(eventDate)}/${stamp(end)}`

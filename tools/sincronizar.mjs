@@ -85,6 +85,27 @@ const re = /[ \t]*<!-- JP:HEAD[\s\S]*?<!-- \/JP:HEAD -->/;
 if (!re.test(html)) { console.error('Falta el bloque JP:HEAD en index.html'); process.exit(1); }
 writeFileSync(file, html.replace(re, head));
 console.log('Vista previa actualizada:', `${names} — ${dateLong}`);
+
+// Archivo de calendario para iPhone, iPad y Mac («Añadir a mi calendario» lo abre en esos equipos).
+const icsText = (t) => String(t || '').replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\r?\n/g, '\\n');
+const icsDate = (d) => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
+const fin = new Date(date.getTime() + (I.durationHours || 7) * 3600000);
+const ics = [
+  'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//JotaPG//Invitacion//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+  'BEGIN:VEVENT',
+  `UID:${icsDate(date)}-${String(I.inviteId || 'boda').replace(/[^\w-]/g, '')}@jotapg`,
+  `DTSTAMP:${icsDate(date)}`,
+  `DTSTART:${icsDate(date)}`,
+  `DTEND:${icsDate(fin)}`,
+  `SUMMARY:${icsText(`Boda de ${I.bride} y ${I.groom}`)}`,
+  `LOCATION:${icsText(I.calendarLocation)}`,
+  `DESCRIPTION:${icsText(`Celebramos nuestra boda. ${siteUrl}`)}`,
+  `URL:${siteUrl}`,
+  'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsText(`Mañana es la boda de ${I.bride} y ${I.groom}`)}`, 'TRIGGER:-P1D', 'END:VALARM',
+  'END:VEVENT', 'END:VCALENDAR', ''
+].join('\r\n');
+writeFileSync(new URL('calendario.ics', root), ics);
+console.log('Calendario actualizado: calendario.ics');
 console.log(oculta
   ? 'Oculta para Google y otros buscadores (noindex).'
   : 'Visible para los buscadores (solo la muestra: demoIndexable).');
