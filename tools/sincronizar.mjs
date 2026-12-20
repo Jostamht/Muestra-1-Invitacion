@@ -5,6 +5,8 @@
 //    a partir de invite.js. Esas etiquetas las leen las apps sin ejecutar la página.
 //    También pone la etiqueta «noindex» (que Google no la muestre en sus resultados) en toda invitación
 //    que no sea la muestra: una boda real lleva direcciones y la clave de Zoom.
+//    Y escribe la fecha de la boda en etiquetas «jotapg:» (fecha y hora, zona horaria, inviteId):
+//    el panel de JotaPG lee la fecha desde ahí, así la invitación es la única fuente de la fecha.
 // 3) Avisa si en invite.js quedó algún dato de ejemplo o algo que haría fallar la invitación:
 //    textos de ejemplo, Zoom de ejemplo, fecha sin zona horaria, fotos que faltan o no existen en fotos/,
 //    galería que no tiene exactamente 6 fotos, dirección sin https o sin la barra final, clave de Turnstile vacía.
@@ -77,6 +79,9 @@ ${robots}    <meta name="description" content="${esc(`Invitación de boda de ${I
     <meta name="twitter:title" content="${esc(`${names} — Nuestra boda`)}" />
     <meta name="twitter:description" content="${esc(`Celebra con nosotros el ${dateLong}.`)}" />
     <meta name="twitter:image" content="${esc(image)}" />
+    <meta name="jotapg:event-start" content="${esc(inicio)}" />
+    <meta name="jotapg:time-zone" content="${esc(tz)}" />
+    <meta name="jotapg:invite-id" content="${esc(I.inviteId || '')}" />
     <!-- /JP:HEAD -->`;
 
 const file = new URL('index.html', root);
