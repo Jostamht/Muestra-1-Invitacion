@@ -8,13 +8,13 @@ UID:20271231T210000Z-muestra-3@jotapg
 DTSTAMP:20271231T210000Z
 DTSTART:20271231T210000Z
 DTEND:20280101T040000Z
-SUMMARY:Boda de Novia y Novio
+SUMMARY:Boda de Camila y Andrés
 LOCATION:La Paz\, Bolivia
 DESCRIPTION:Celebramos nuestra boda. https://muestra-1-invitacion.pages.dev/
 URL:https://muestra-1-invitacion.pages.dev/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mañana es la boda de Novia y Novio
+DESCRIPTION:Mañana es la boda de Camila y Andrés
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
