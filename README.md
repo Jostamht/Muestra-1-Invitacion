@@ -98,8 +98,8 @@ calendario.ics         «Añadir a mi calendario» en iPhone, iPad y Mac (lo esc
 
 ## La invitación de ejemplo
 
-Esta copia es la invitación de ejemplo (`muestra-3` en JotaPG). Para que quien la vea pueda probar la
-confirmación, en `/admin` la boda `muestra-3` tiene invitados de muestra: `Invitado 1` (77717771),
+Esta copia es la invitación de ejemplo (`muestra-clasico-1` en JotaPG). Para que quien la vea pueda probar la
+confirmación, en `/admin` la boda `muestra-clasico-1` tiene invitados de muestra: `Invitado 1` (77717771),
 `Invitado 2` (77727772) e `Invitado 3` (77737773).
 
 La muestra se abre directo como la ve `Invitado 1` con su link personal: su nombre, sus pases y el botón

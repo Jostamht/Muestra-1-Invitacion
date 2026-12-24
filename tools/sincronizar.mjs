@@ -132,7 +132,7 @@ const sospechosos = [
   [/"Novia"|"Novio"|N \+ N/g, 'nombres o iniciales de ejemplo'],
   [/Lugar de la|Padre de la|Madre de la|Padre del|Madre del/g, 'lugares o familiares de ejemplo'],
   [/unsplash\.com/g, 'fotos de ejemplo (Unsplash)'],
-  [/"inviteId":"muestra-3"/g, 'inviteId de la muestra'],
+  [/"inviteId":"muestra-[^"]*"/g, 'inviteId de la muestra'],
   [/muestra-1-invitacion\.pages\.dev/g, 'dirección de la muestra (muestra-1-invitacion.pages.dev): poner la de esta boda'],
   [/maps\.google\.com"/g, 'enlace de mapa genérico'],
   [/parqueo en el lugar de la recepción|te recomendamos dónde hospedarte/g, 'notas de ejemplo (notes): cambiarlas o dejar la lista vacía'],

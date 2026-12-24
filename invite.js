@@ -170,7 +170,7 @@ window.INVITE = {
      Estas 3 líneas las entrega /admin al crear la boda. */
   lookupUrl: 'https://jotapg.pages.dev/api/guest-lookup',
   rsvpUrl: 'https://jotapg.pages.dev/api/rsvp',
-  inviteId: 'muestra-3',
+  inviteId: 'muestra-clasico-1',
 
   // Protección contra spam (Cloudflare Turnstile). Es la clave PÚBLICA del widget; es la misma
   // para todas las invitaciones. No la borres: JotaPG siempre exige la verificación al confirmar,
