@@ -460,6 +460,52 @@ function setPersonalLayout(on) {
   guestPhone.disabled = on;
 }
 
+/* ---------- una familia o pareja con una sola invitación: JotaPG devuelve group con sus nombres y se responde por todos ---------- */
+const joined = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + (/^h?[ií](?![aeou])/i.test(l[l.length-1]) ? ' e ' : ' y ') + l[l.length-1];
+const shortNames = m => { const f = m.map(x => x.name.trim().split(/\s+/)[0]); return new Set(f.map(x => x.toLowerCase())).size === f.length ? f : m.map(x => x.name); }; // primeros nombres, o completos si dos se llaman igual
+const guestFrom = b => { const G = b.group; if (!G) return {name: b.name, passes: b.passes};
+  const names = shortNames(G.members);
+  return {name: G.name, passes: G.members.reduce((s, x) => s + x.passes, 0), group: G, la: /^familia\s/i.test(G.name) ? 'la ' : '', all: names.length === 2 ? 'los dos' : 'todos',
+    names: names.every(n => G.name.includes(n)) ? '' : joined(names)}; }; // «Camila y Diego» ya dice quiénes son
+const groupQuestion = g => g.group.members.every(x => x.coming !== null) ? 'Ya tenemos su respuesta. Si algo cambió, corrígelo aquí.' : '¿Quiénes vienen a la boda? Toca a quien no pueda.';
+function groupRows(g, box){
+  const m = g.group.members, names = shortNames(m); box.replaceChildren(); box.classList.remove('muchos'); box.classList.add('grupo');
+  const row = (text, checked) => { const l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span'); i.type = 'checkbox'; i.checked = checked; s.textContent = text; l.append(i, s); return [l, i, s]; };
+  const rows = m.map((x, k) => { const [l, i, s] = row(names[k], x.coming !== 0), no = document.createElement('small'), r = document.createElement('div'); no.textContent = 'no viene'; s.append(' ', no); r.append(l);
+    let many = null;
+    if (x.passes > 1){ many = document.createElement('select'); many.setAttribute('aria-label', `Cuántos vienen con ${names[k]}`);
+      for (let n = x.passes; n; n--) many.append(new Option(n === 1 ? 'viene 1' : `vienen ${n}`, n)); many.value = x.coming || x.passes; r.append(many); }
+    box.append(r); return {x, name: names[k], i, many}; });
+  const [nl, none] = row('No podremos ir', false); box.append(nl);
+  const sync = () => { none.checked = !rows.some(r => r.i.checked); rows.forEach(r => { if (r.many) r.many.hidden = !r.i.checked; }); };
+  none.onchange = () => { rows.forEach(r => { r.i.checked = !none.checked; }); sync(); }; rows.forEach(r => { r.i.onchange = sync; }); sync();
+  g.answer = () => rows.map(r => ({id: r.x.id, name: r.name, guests_count: r.i.checked ? Number(r.many ? r.many.value : 1) : 0}));
+  g.keep = a => a.forEach((v, k) => { m[k].coming = v.guests_count; }); } // si vuelven a cambiarla, empieza por lo que respondieron
+function groupThanks(a){
+  const yes = a.filter(x => x.guests_count), no = a.filter(x => !x.guests_count), who = yes.map(x => x.guests_count > 1 ? `${x.name} (${x.guests_count})` : x.name);
+  return !yes.length ? '' : no.length ? `Esperamos a ${joined(who)}. Vamos a extrañar a ${joined(no.map(x => x.name))}.` : `Los esperamos a ${a.length === 2 ? 'los dos' : 'todos'}.`; }
+const forApi = a => a ? {members: a.map(({id, guests_count}) => ({id, guests_count}))} : {};
+
+// En vez de «Pases», la lista de quiénes son con una casilla cada uno.
+const groupBox = document.createElement('fieldset');
+groupBox.className = 'group-field';
+groupBox.setAttribute('aria-label', '¿Quiénes vienen a la boda?');
+groupBox.hidden = true;
+guestPasses.closest('label').after(groupBox);
+
+function showGroup(guest) {
+  groupRows(guest, groupBox);
+  groupBox.hidden = false;
+  guestPasses.closest('label').hidden = true;
+  guestPasses.disabled = true;
+  $('welcome-name').previousElementSibling.textContent = `Esta invitación es para ${guest.la}`;
+  $('welcomePasses').textContent = guest.names || `Una sola invitación para ${guest.all}.`;
+  $('envelopeGuestName').textContent = guest.la + guest.name;
+  $('bienvenida').querySelector('.rsvp-button').textContent = 'Confirmar asistencia';
+  guestHint.textContent = '';
+  if (weddingPhase() !== 'after') $('rsvpIntro').textContent = `${groupQuestion(guest)}${deadlineText ? ` Confirma ${deadlineText}.` : ''}`;
+}
+
 function fillPasses(passes) {
   const options = [];
   for (let n = passes; n >= 1; n -= 1) options.push(new Option(passesText(n), String(n)));
@@ -479,12 +525,12 @@ async function enterPersonal(code) {
   showFeedback('');
   guestHint.textContent = 'Abriendo tu invitación personal…';
   if (weddingPhase() !== 'after') $('rsvpIntro').textContent = 'Abriendo tu invitación personal…';
-  const result = await lookupGuest({ code });
+  const result = await lookupGuest({ code, group: true });
   if (run !== lookupRun) return; // cambió de modo mientras tanto
   if (result && result.found) {
-    currentGuest = { name: result.name, passes: result.passes };
+    currentGuest = guestFrom(result);
     fillPasses(result.passes);
-    $('welcome-name').textContent = result.name;
+    $('welcome-name').textContent = currentGuest.name;
     $('welcomePasses').textContent = `Tienes ${passesText(result.passes)} reservado${result.passes === 1 ? '' : 's'} para ti.`;
     if (deadlineText) {
       $('welcomeDeadline').textContent = `Confirma ${deadlineText}`;
@@ -495,6 +541,7 @@ async function enterPersonal(code) {
     setPersonalLayout(true);
     guestHint.textContent = `Hola, ${result.name}. Tienes ${passesText(result.passes)} disponibles.`;
     setFound(true);
+    if (currentGuest.group) showGroup(currentGuest);
   } else {
     personalCode = '';
     setPersonalLayout(false);
@@ -546,7 +593,7 @@ window.addEventListener('load', renderTurnstile);
 $('openInvitation').addEventListener('click', () => setTimeout(renderTurnstile, 0));
 
 // Envía la respuesta a JotaPG. Devuelve { ok: true } o { ok: false, error }.
-async function sendRsvp(guest, attending, phone, message) {
+async function sendRsvp(guest, attending, phone, message, all) {
   // Con link personal se manda el código; si no, nombre y celular.
   const who = personalCode ? { guest_code: personalCode } : { guest_name: guest.name, phone };
   try {
@@ -559,6 +606,7 @@ async function sendRsvp(guest, attending, phone, message) {
         attending: attending > 0,
         guests_count: attending,
         message,
+        ...forApi(all), // la respuesta de cada uno, si comparten la invitación
         turnstile_token: turnstileToken
       })
     });
@@ -577,6 +625,7 @@ const rsvpErrors = {
   invalid_guests_count: 'La cantidad de pases no es válida. Elige una de la lista.',
   turnstile_failed: 'No pudimos comprobar que eres una persona. Espera unos segundos e inténtalo de nuevo.',
   turnstile_not_configured: 'Por ahora esta invitación no puede recibir confirmaciones. Avísales a los novios, por favor.',
+  group_changed: 'Los novios cambiaron algo en su invitación. Recarga la página y respondan de nuevo, por favor.',
   too_many_attempts: 'Demasiados intentos con ese nombre. Espera unos minutos e inténtalo de nuevo.'
 };
 
@@ -597,7 +646,8 @@ rsvpForm.addEventListener('submit', async (event) => {
     showFeedback('Escribe tu número de celular completo.', 'error');
     return;
   }
-  const attending = Number(guestPasses.value);
+  const all = guest.group ? guest.answer() : null;
+  const attending = all ? all.reduce((sum, x) => sum + x.guests_count, 0) : Number(guestPasses.value);
   if (I.turnstileSiteKey && !turnstileToken) {
     if (turnstileStuck()) {
       showFeedback('No pudimos comprobar que eres una persona. Recarga la página e inténtalo de nuevo; si sigue igual, avísales a los novios.', 'error');
@@ -611,7 +661,7 @@ rsvpForm.addEventListener('submit', async (event) => {
   const submitButton = rsvpForm.querySelector('button[type="submit"]');
   submitButton.disabled = true;
   showFeedback('Enviando tu respuesta…');
-  const result = await sendRsvp(guest, attending, guestPhone.value, guestNote.value.trim());
+  const result = await sendRsvp(guest, attending, guestPhone.value, guestNote.value.trim(), all);
   submitButton.disabled = false;
   // El token de Turnstile sirve una sola vez: se pide uno nuevo para el próximo intento.
   if (turnstileId !== null) { turnstileToken = ''; window.turnstile.reset(turnstileId); }
@@ -623,7 +673,9 @@ rsvpForm.addEventListener('submit', async (event) => {
     return;
   }
 
-  const reply = attending > 0
+  const reply = all
+    ? (attending > 0 ? `¡Gracias, ${guest.name}! ${groupThanks(all)}` : `Gracias por avisarnos, ${guest.name}. Los vamos a extrañar.`)
+    : attending > 0
     ? `¡Gracias, ${guest.name}! Confirmaste ${passesText(attending)}.`
     : `Gracias por avisarnos, ${guest.name}. Lamentamos que no puedas acompañarnos.`;
   showFeedback(reply, 'success');

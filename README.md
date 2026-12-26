@@ -87,6 +87,7 @@ calendario.ics         «Añadir a mi calendario» en iPhone, iPad y Mac (lo esc
   `durationHours` desde `eventStart` se cierra la confirmación y aparece un mensaje de gracias. Por eso la
   fecha y la duración de `invite.js` tienen que ser las reales. La invitación de ejemplo también se cierra
   después de su fecha: hay que correrla a una fecha futura antes de que llegue.
+- **Una sola invitación por familia o pareja:** si los novios los unieron en su panel, la invitación dice el nombre del grupo y quiénes son, y quien la abre marca quiénes vienen y responde por todos. No hay que tocar nada aquí.
 - **Link personal.** Todas las invitaciones se confirman con link personal (en `/admin`, modo link personal):
   cada invitado recibe un link como `https://tu-invitacion.pages.dev/?g=0123456789abcdef`. Al abrirlo, la
   invitación lo saluda por su nombre, ya trae sus pases y no le pide nombre ni celular. Justo después de la

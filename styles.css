@@ -526,3 +526,15 @@ body::after{
 .envelope{grid-template-rows:auto auto auto}
 .envelope>.open-copy{z-index:2;margin:-8px 0 0;color:var(--soft)}
 @media (max-width:700px){.envelope>.open-copy{margin:24px 0 0}}
+
+/* Familia o pareja con una sola invitación: quiénes vienen */
+.group-field{min-width:0;margin:0;padding:0;border:0}
+.group-field[hidden]{display:none}
+.group-field div{display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(23,21,20,.14)}
+.rsvp-form .group-field label{display:flex;flex:1;align-items:center;gap:12px;min-width:0;min-height:52px;font:500 18px/1.3 var(--sans);letter-spacing:0;text-transform:none;cursor:pointer}
+.rsvp-form .group-field label::before,.rsvp-form .group-field label::after{content:none}
+.rsvp-form .group-field input{flex:none;width:22px;height:22px;margin:0;padding:0;accent-color:var(--ink)}
+.group-field small{margin-left:4px;color:var(--soft);font-size:15px}
+.group-field :checked~span small{display:none}
+.rsvp-form .group-field select{padding:8px;border:1.5px solid rgba(23,21,20,.35);background:#fff}
+.rsvp-form .group-field select[hidden]{display:none}
